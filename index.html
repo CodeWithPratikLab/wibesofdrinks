@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Bar — 3rd May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a55a;
+  --gold2: #e8cc88;
+  --gold3: #f5e6c0;
+  --dark: #0a0806;
+  --ink: #16120d;
+  --warm: #211a10;
+  --card: rgba(30,22,12,0.85);
+  --cream: #fdf4e0;
+  --cream2: #e8d9b8;
+  --rust: #c0472a;
+  --sage: #3a6e44;
+  --teal: #1e5260;
+  --mid: #2a5a72;
+  --border: rgba(201,165,90,0.18);
+  --glow: rgba(201,165,90,0.12);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BG texture */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 10%, rgba(201,165,90,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(192,71,42,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 60% 40%, rgba(30,82,96,0.05) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* PARTICLES */
+#ptc{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.pt{position:absolute;border-radius:50%;animation:rise linear infinite;opacity:0;}
+@keyframes rise{
+  0%{transform:translateY(105vh) scale(0);opacity:0;}
+  8%{opacity:0.7;}
+  92%{opacity:0.2;}
+  100%{transform:translateY(-5vh) scale(1);opacity:0;}
+}
+
+/* WRAPPER */
+.wrapper {
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:40px 16px 80px;
+}
+
+/* HEADER */
+.site-header {
+  text-align:center;
+  margin-bottom:48px;
+  animation: fadeDown 1s ease both;
+}
+.header-gem {
+  color:var(--gold);
+  font-size:1.3rem;
+  letter-spacing:10px;
+  margin-bottom:14px;
+  display:block;
+}
+.site-header h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,7vw,4.2rem);
+  font-weight:300;
+  line-height:1.1;
+  color:var(--cream);
+}
+.site-header h1 em {
+  font-style:italic;
+  color:var(--gold2);
+}
+.site-header .sub {
+  margin-top:10px;
+  font-size:0.75rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:rgba(253,244,224,0.4);
+}
+.header-divider {
+  display:flex;align-items:center;gap:12px;
+  margin:18px auto 0;width:fit-content;
+}
+.hd-line{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+.hd-line.r{background:linear-gradient(to left,transparent,var(--gold));}
+.hd-dot{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  width:100%;max-width:560px;
+  margin-bottom:36px;
+  animation:fadeDown 1s 0.2s ease both;
+}
+.progress-steps {
+  display:flex;align-items:center;justify-content:center;gap:0;
+  margin-bottom:12px;
+}
+.step-node {
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  flex:1;position:relative;
+}
+.step-node::before {
+  content:'';
+  position:absolute;
+  top:16px;left:calc(-50% + 16px);right:calc(50% + 16px);
+  height:1px;
+  background:rgba(201,165,90,0.2);
+  transition:background 0.5s;
+}
+.step-node:first-child::before{display:none;}
+.step-node.done::before,.step-node.active::before{background:var(--gold);}
+
+.step-circle {
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:500;
+  border:1px solid rgba(201,165,90,0.25);
+  background:var(--warm);
+  color:rgba(253,244,224,0.4);
+  transition:all 0.4s;
+  position:relative;z-index:1;
+}
+.step-node.done .step-circle{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+.step-node.active .step-circle{background:var(--warm);color:var(--gold);border-color:var(--gold);box-shadow:0 0 16px rgba(201,165,90,0.3);}
+
+.step-label {
+  font-size:0.58rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(253,244,224,0.3);text-align:center;
+  transition:color 0.4s;
+  max-width:60px;line-height:1.3;
+}
+.step-node.active .step-label{color:var(--gold2);}
+.step-node.done .step-label{color:rgba(253,244,224,0.5);}
+
+/* CARD */
+.card {
+  width:100%;max-width:560px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:clamp(28px,5vw,44px);
+  backdrop-filter:blur(20px);
+  box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  animation:cardIn 0.45s cubic-bezier(0.34,1.2,0.64,1) both;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(20px) scale(0.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.card-eyebrow {
+  font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;display:block;
+}
+.card h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.7rem,4vw,2.4rem);
+  font-weight:400;line-height:1.2;
+  color:var(--cream);margin-bottom:6px;
+}
+.card-desc {
+  font-size:0.82rem;color:rgba(253,244,224,0.45);
+  line-height:1.7;margin-bottom:28px;
+}
+
+/* INPUTS */
+.field {
+  position:relative;
+  margin-bottom:18px;
+}
+.field label {
+  display:block;
+  font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(201,165,90,0.6);margin-bottom:8px;
+}
+.field input {
+  width:100%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,165,90,0.2);
+  border-radius:12px;
+  padding:14px 18px;
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;font-weight:300;
+  outline:none;
+  transition:border-color 0.25s,background 0.25s,box-shadow 0.25s;
+}
+.field input:focus {
+  border-color:var(--gold);
+  background:rgba(201,165,90,0.05);
+  box-shadow:0 0 0 3px rgba(201,165,90,0.08);
+}
+.field input::placeholder{color:rgba(253,244,224,0.2);}
+
+/* OPTION GRID (category / drink / size) */
+.opt-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:12px;
+  margin-bottom:28px;
+}
+.opt-grid.two-col{grid-template-columns:repeat(2,1fr);}
+.opt-grid.three-col{grid-template-columns:repeat(3,1fr);}
+
+.opt-btn {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,165,90,0.18);
+  border-radius:14px;
+  padding:16px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+.opt-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.opt-btn:hover {
+  border-color:var(--gold);
+  background:rgba(201,165,90,0.06);
+  transform:translateY(-2px);
+}
+.opt-btn.selected {
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(201,165,90,0.18),rgba(201,165,90,0.06));
+  box-shadow:0 0 20px rgba(201,165,90,0.15);
+}
+.opt-btn.alcohol-theme.selected{border-color:#d4806a;background:linear-gradient(135deg,rgba(192,71,42,0.2),rgba(192,71,42,0.06));box-shadow:0 0 20px rgba(192,71,42,0.2);}
+.opt-btn.nonalc-theme.selected{border-color:#7aba8e;background:linear-gradient(135deg,rgba(58,110,68,0.2),rgba(58,110,68,0.06));box-shadow:0 0 20px rgba(58,110,68,0.2);}
+.opt-btn.mid-theme.selected{border-color:#6abccc;background:linear-gradient(135deg,rgba(30,82,96,0.2),rgba(30,82,96,0.06));box-shadow:0 0 20px rgba(30,82,96,0.2);}
+
+.opt-icon{font-size:1.8rem;display:block;margin-bottom:8px;line-height:1;}
+.opt-name{font-size:0.82rem;font-weight:400;color:var(--cream);line-height:1.3;}
+.opt-sub{font-size:0.65rem;color:rgba(253,244,224,0.38);margin-top:3px;line-height:1.3;}
+.opt-check{
+  position:absolute;top:8px;right:8px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--gold);display:none;
+  align-items:center;justify-content:center;
+  font-size:0.6rem;color:var(--dark);font-weight:700;
+}
+.opt-btn.selected .opt-check{display:flex;}
+
+/* SIZE GRID */
+.size-grid{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-bottom:28px;
+}
+.size-btn{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,165,90,0.18);
+  border-radius:50px;
+  padding:10px 20px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;font-weight:400;
+  color:rgba(253,244,224,0.6);
+  cursor:pointer;
+  transition:all 0.22s;
+}
+.size-btn:hover{border-color:var(--gold);color:var(--gold2);}
+.size-btn.selected{
+  border-color:var(--gold);
+  background:rgba(201,165,90,0.12);
+  color:var(--gold2);
+  box-shadow:0 0 12px rgba(201,165,90,0.2);
+}
+
+/* CUSTOM SIZE */
+.custom-size-wrap{
+  display:none;
+  margin-top:12px;
+  margin-bottom:28px;
+}
+.custom-size-wrap.show{display:block;}
+.custom-size-wrap input{
+  width:100%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,165,90,0.2);
+  border-radius:12px;
+  padding:12px 18px;
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  outline:none;
+  transition:border-color 0.25s;
+}
+.custom-size-wrap input:focus{border-color:var(--gold);}
+.custom-size-wrap input::placeholder{color:rgba(253,244,224,0.25);}
+
+/* SELECTED SUMMARY CHIPS */
+.summary-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:20px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(201,165,90,0.1);
+  border:1px solid rgba(201,165,90,0.25);
+  border-radius:50px;
+  padding:5px 14px;
+  font-size:0.72rem;color:var(--gold2);
+}
+.chip span{opacity:0.6;}
+
+/* MULTI-ADD */
+.drink-list{margin-bottom:20px;}
+.drink-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,165,90,0.12);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:10px;
+  animation:fadeItem 0.3s ease both;
+}
+@keyframes fadeItem{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+.drink-item-info{display:flex;flex-direction:column;gap:2px;}
+.drink-item-name{font-size:0.85rem;font-weight:400;color:var(--cream);}
+.drink-item-sub{font-size:0.68rem;color:rgba(253,244,224,0.4);}
+.drink-item-del{
+  background:none;border:1px solid rgba(255,80,60,0.25);
+  border-radius:8px;padding:4px 8px;
+  color:rgba(255,100,80,0.7);font-size:0.7rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.drink-item-del:hover{background:rgba(255,80,60,0.15);color:#ff6040;border-color:rgba(255,80,60,0.5);}
+
+.add-more-btn{
+  width:100%;
+  background:none;
+  border:1px dashed rgba(201,165,90,0.25);
+  border-radius:12px;
+  padding:12px;
+  color:rgba(201,165,90,0.6);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;cursor:pointer;
+  transition:all 0.25s;
+  margin-bottom:24px;
+}
+.add-more-btn:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,165,90,0.04);}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:12px;margin-top:4px;}
+.btn-back{
+  flex:0 0 auto;
+  background:none;
+  border:1px solid rgba(201,165,90,0.2);
+  border-radius:50px;
+  padding:13px 22px;
+  color:rgba(253,244,224,0.5);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;letter-spacing:1px;cursor:pointer;
+  transition:all 0.25s;
+}
+.btn-back:hover{border-color:var(--gold);color:var(--gold2);}
+
+.btn-next{
+  flex:1;
+  background:linear-gradient(135deg,#c9a55a,#e0b86a);
+  border:none;
+  border-radius:50px;
+  padding:15px 28px;
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;
+  transition:transform 0.25s,box-shadow 0.25s;
+  box-shadow:0 6px 24px rgba(201,165,90,0.25);
+}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,165,90,0.35);}
+.btn-next:disabled{opacity:0.3;cursor:not-allowed;transform:none;}
+
+.btn-whatsapp{
+  flex:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  border:none;border-radius:50px;
+  padding:15px 28px;
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;
+  transition:transform 0.25s,box-shadow 0.25s;
+  box-shadow:0 6px 24px rgba(37,211,102,0.22);
+}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,0.32);}
+.btn-whatsapp svg{width:20px;height:20px;fill:#fff;flex-shrink:0;}
+
+/* REVIEW CARD */
+.review-section{margin-bottom:20px;}
+.review-title{
+  font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.review-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:10px 0;
+  border-bottom:1px solid rgba(201,165,90,0.1);
+  gap:12px;
+}
+.review-row:last-child{border-bottom:none;}
+.review-key{font-size:0.75rem;color:rgba(253,244,224,0.45);flex-shrink:0;}
+.review-val{font-size:0.85rem;color:var(--cream);text-align:right;line-height:1.4;}
+
+.review-drinks-list{width:100%;}
+.review-drink-item{
+  display:flex;justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid rgba(201,165,90,0.07);
+  gap:12px;
+}
+.review-drink-item:last-child{border-bottom:none;}
+.rdi-name{font-size:0.82rem;color:var(--cream);}
+.rdi-detail{font-size:0.72rem;color:rgba(253,244,224,0.45);text-align:right;}
+
+/* SUCCESS */
+.success-wrap{text-align:center;padding:20px 0;}
+.success-icon{font-size:3.5rem;display:block;margin-bottom:16px;animation:pop 0.5s cubic-bezier(0.34,1.6,0.64,1) both;}
+@keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+.success-wrap h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:400;
+  color:var(--gold2);margin-bottom:10px;
+}
+.success-wrap p{font-size:0.88rem;color:rgba(253,244,224,0.5);line-height:1.8;}
+
+/* STEPS HIDDEN */
+.step{display:none;}
+.step.active{display:block;}
+
+/* ERROR */
+.err-msg{
+  font-size:0.72rem;color:#ff7060;
+  margin-top:8px;margin-bottom:4px;
+  display:none;
+}
+.err-msg.show{display:block;}
+</style>
+</head>
+<body>
+
+<div id="ptc"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="site-header">
+    <span class="header-gem">✦ &nbsp;✦ &nbsp;✦</span>
+    <h1>Wedding Bar<br><em>Order Form</em></h1>
+    <p class="sub">3rd May 2026 · Celebrations</p>
+    <div class="header-divider">
+      <div class="hd-line"></div>
+      <div class="hd-dot"></div>
+      <div class="hd-line r"></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="step-node active" id="sn1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Your Info</div>
+      </div>
+      <div class="step-node" id="sn2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Category</div>
+      </div>
+      <div class="step-node" id="sn3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Drinks</div>
+      </div>
+      <div class="step-node" id="sn4">
+        <div class="step-circle">4</div>
+        <div class="step-label">Quantity</div>
+      </div>
+      <div class="step-node" id="sn5">
+        <div class="step-circle">5</div>
+        <div class="step-label">Review</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card" id="main-card">
+
+    <!-- ── STEP 1: NAME & NUMBER ── -->
+    <div class="step active" id="step1">
+      <span class="card-eyebrow">Step 1 of 5</span>
+      <h2>Welcome, Guest! 🥂</h2>
+      <p class="card-desc">Let's start with your name and phone number so we can personalise your drinks order.</p>
+
+      <div class="field">
+        <label>Your Full Name</label>
+        <input type="text" id="inp-name" placeholder="e.g. Rahul Sharma" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="inp-phone" placeholder="e.g. 9876543210" autocomplete="off">
+      </div>
+      <div class="err-msg" id="err1">Please enter your name and phone number.</div>
+
+      <div class="btn-row">
+        <button class="btn-next" onclick="goStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: CATEGORY ── -->
+    <div class="step" id="step2">
+      <span class="card-eyebrow">Step 2 of 5</span>
+      <h2>What's Your Vibe?</h2>
+      <p class="card-desc">Choose your drink preference for the evening. You can always add multiple rounds!</p>
+
+      <div class="opt-grid two-col" id="cat-grid">
+        <div class="opt-btn" onclick="selectCat('alcohol','alcohol-theme')">
+          <span class="opt-check">✓</span>
+          <span class="opt-icon">🥃</span>
+          <div class="opt-name">Full Spirits</div>
+          <div class="opt-sub">Whisky, Rum, Wine, Beer</div>
+        </div>
+        <div class="opt-btn" onclick="selectCat('nonalcohol','nonalc-theme')">
+          <span class="opt-check">✓</span>
+          <span class="opt-icon">🥤</span>
+          <div class="opt-name">Non-Alcoholic</div>
+          <div class="opt-sub">Sodas, Juices, Water</div>
+        </div>
+        <div class="opt-btn" onclick="selectCat('mid','mid-theme')">
+          <span class="opt-check">✓</span>
+          <span class="opt-icon">🍹</span>
+          <div class="opt-name">Mid-Alcoholic</div>
+          <div class="opt-sub">Breezer, Beer, Tadi</div>
+        </div>
+        <div class="opt-btn" onclick="selectCat('all','')">
+          <span class="opt-check">✓</span>
+          <span class="opt-icon">🎉</span>
+          <div class="opt-name">Comfortable With All</div>
+          <div class="opt-sub">Surprise me!</div>
+        </div>
+      </div>
+      <div class="err-msg" id="err2">Please select a category.</div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(1)">← Back</button>
+        <button class="btn-next" onclick="goStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: SELECT DRINKS ── -->
+    <div class="step" id="step3">
+      <span class="card-eyebrow">Step 3 of 5</span>
+      <h2>Pick Your Drinks</h2>
+      <p class="card-desc">Select one or more drinks from the list below.</p>
+
+      <div class="opt-grid" id="drink-grid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="err-msg" id="err3">Please select at least one drink.</div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(2)">← Back</button>
+        <button class="btn-next" onclick="goStep(4)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 4: QUANTITY ── -->
+    <div class="step" id="step4">
+      <span class="card-eyebrow">Step 4 of 5</span>
+      <h2>How Much? 🍶</h2>
+      <p class="card-desc">Choose the quantity per drink. Select a preset or enter a custom amount.</p>
+
+      <div id="qty-drinks-container">
+        <!-- Populated per selected drink by JS -->
+      </div>
+      <div class="err-msg" id="err4">Please choose a quantity for all your drinks.</div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(3)">← Back</button>
+        <button class="btn-next" onclick="goStep(5)">Review Order →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 5: REVIEW & SEND ── -->
+    <div class="step" id="step5">
+      <span class="card-eyebrow">Step 5 of 5</span>
+      <h2>Your Order 🎊</h2>
+      <p class="card-desc">Everything looks perfect? Send it to us on WhatsApp!</p>
+
+      <div class="review-section">
+        <div class="review-title">Guest Details</div>
+        <div class="review-row">
+          <div class="review-key">Name</div>
+          <div class="review-val" id="rv-name">—</div>
+        </div>
+        <div class="review-row">
+          <div class="review-key">Phone</div>
+          <div class="review-val" id="rv-phone">—</div>
+        </div>
+        <div class="review-row">
+          <div class="review-key">Category</div>
+          <div class="review-val" id="rv-cat">—</div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <div class="review-title">Drinks Selected</div>
+        <div class="review-drinks-list" id="rv-drinks">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(4)">← Back</button>
+        <button class="btn-whatsapp" onclick="sendWhatsApp()">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send on WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- ── SUCCESS ── -->
+    <div class="step" id="step-success">
+      <div class="success-wrap">
+        <span class="success-icon">🎉</span>
+        <h2>Order Sent!</h2>
+        <p>Thank you! Your drink order has been sent via WhatsApp.<br>We'll see you on <strong style="color:var(--gold2)">3rd May 2026</strong> — cheers! 🥂</p>
+        <div style="margin-top:32px;">
+          <button class="btn-next" style="max-width:220px;margin:0 auto;display:block;" onclick="resetAll()">+ Add Another Round</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+</div><!-- /wrapper -->
+
+<script>
+// ── PARTICLES
+(function(){
+  const c = document.getElementById('ptc');
+  const cols = ['#c9a55a','#e8cc88','#f5e6c0','#c0472a44','#3a6e4433','#1e526044'];
+  for(let i=0;i<24;i++){
+    const p = document.createElement('div');
+    p.className = 'pt';
+    const s = 2+Math.random()*4;
+    p.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*14}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// ── DATA
+const DRINKS = {
+  alcohol: [
+    {icon:'👑', name:'Royal Challenge',   sub:'Premium Whisky'},
+    {icon:'🥃', name:"McDowell's No.1",   sub:'Blended Whisky'},
+    {icon:'🍶', name:'Old Monk',           sub:'Dark Rum'},
+    {icon:'🍺', name:'Kingfisher',         sub:'Premium Lager'},
+    {icon:'🫙', name:"Seagram's Imperial Blue", sub:'Grain Whisky'},
+    {icon:'🥂', name:"Officer's Choice",   sub:'Blended Whisky'},
+    {icon:'🍾', name:"Hayward's 5000",     sub:'Strong Beer'},
+    {icon:'🍷', name:'Sula Wine',          sub:'Red & White'},
+  ],
+  nonalcohol: [
+    {icon:'🟢', name:'Sprite',    sub:'Lemon-Lime Soda'},
+    {icon:'🟤', name:'Thums Up',  sub:'Strong Cola'},
+    {icon:'🥭', name:'Maaza',     sub:'Mango Drink'},
+    {icon:'🍋', name:'Limca',     sub:'Lemon Fizz'},
+    {icon:'🍊', name:'Frooti',    sub:'Mango Fruit Drink'},
+    {icon:'🌹', name:'Rooh Afza', sub:'Rose Sharbat'},
+    {icon:'🍵', name:'Masala Chaas',sub:'Spiced Buttermilk'},
+    {icon:'💧', name:'Mineral Water',sub:'Bisleri / Kinley'},
+  ],
+  mid: [
+    {icon:'🌴', name:'Tadi',          sub:'Palm Wine / Toddy'},
+    {icon:'⚡', name:'Red Bull',       sub:'Energy Drink'},
+    {icon:'🌊', name:'Breezer',        sub:'Bacardi Cooler'},
+    {icon:'🍺', name:'Hoegaarden',     sub:'Belgian White Beer'},
+    {icon:'🫧', name:'Smirnoff Ice',   sub:'Vodka Citrus Mixer'},
+    {icon:'🌿', name:'Woodpecker Cider',sub:'Light Apple Cider'},
+  ],
+  all: [
+    {icon:'👑', name:'Royal Challenge',  sub:'Whisky'},
+    {icon:'🍶', name:'Old Monk',          sub:'Rum'},
+    {icon:'🍺', name:'Kingfisher',        sub:'Beer'},
+    {icon:'🥤', name:'Thums Up',          sub:'Cola'},
+    {icon:'🥭', name:'Maaza',             sub:'Mango'},
+    {icon:'🌊', name:'Breezer',           sub:'Mid-Alc Cooler'},
+    {icon:'⚡', name:'Red Bull',          sub:'Energy'},
+    {icon:'🍷', name:'Sula Wine',         sub:'Wine'},
+    {icon:'🟢', name:'Sprite',            sub:'Soda'},
+    {icon:'🌴', name:'Tadi',              sub:'Toddy'},
+  ]
+};
+
+const CAT_LABELS = {
+  alcohol:'🥃 Full Spirits',
+  nonalcohol:'🥤 Non-Alcoholic',
+  mid:'🍹 Mid-Alcoholic',
+  all:'🎉 Comfortable With All'
+};
+
+const SIZES = ['60 ml','90 ml','180 ml','250 ml','375 ml','500 ml','750 ml'];
+
+// ── STATE
+let state = {
+  currentStep: 1,
+  name: '',
+  phone: '',
+  category: '',
+  categoryTheme: '',
+  selectedDrinks: [],   // [{icon,name,sub,size}]
+  tempDrinks: [],       // during step 3 selection
+  drinkSizes: {}        // name -> size
+};
+
+// ── STEP NAVIGATION
+function goStep(n) {
+  // Validate
+  if(n > state.currentStep) {
+    if(!validate(state.currentStep)) return;
+  }
+  // Prep next step
+  prepStep(n);
+
+  // Hide all
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n)?.classList.add('active');
+
+  // Update nodes
+  for(let i=1;i<=5;i++){
+    const node = document.getElementById('sn'+i);
+    node.classList.remove('active','done');
+    if(i < n) node.classList.add('done');
+    else if(i === n) node.classList.add('active');
+  }
+
+  state.currentStep = n;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function validate(step) {
+  clearErrors();
+  if(step===1){
+    const name = document.getElementById('inp-name').value.trim();
+    const phone = document.getElementById('inp-phone').value.trim();
+    if(!name||!phone){showErr('err1');return false;}
+    state.name = name; state.phone = phone;
+    return true;
+  }
+  if(step===2){
+    if(!state.category){showErr('err2');return false;}
+    return true;
+  }
+  if(step===3){
+    if(state.tempDrinks.length===0){showErr('err3');return false;}
+    state.selectedDrinks = [...state.tempDrinks];
+    return true;
+  }
+  if(step===4){
+    for(const d of state.selectedDrinks){
+      const val = getSizeForDrink(d.name);
+      if(!val){showErr('err4');return false;}
+      state.drinkSizes[d.name] = val;
+    }
+    return true;
+  }
+  return true;
+}
+
+function showErr(id){document.getElementById(id).classList.add('show');}
+function clearErrors(){document.querySelectorAll('.err-msg').forEach(e=>e.classList.remove('show'));}
+
+function prepStep(n) {
+  if(n===3) buildDrinkGrid();
+  if(n===4) buildQtySection();
+  if(n===5) buildReview();
+}
+
+// ── STEP 2: CATEGORY
+function selectCat(cat, theme) {
+  state.category = cat;
+  state.categoryTheme = theme;
+  state.tempDrinks = [];
+  state.drinkSizes = {};
+
+  document.querySelectorAll('#cat-grid .opt-btn').forEach(b=>{
+    b.classList.remove('selected','alcohol-theme','nonalc-theme','mid-theme');
+  });
+  event.currentTarget.classList.add('selected');
+  if(theme) event.currentTarget.classList.add(theme);
+}
+
+// ── STEP 3: DRINK GRID
+function buildDrinkGrid() {
+  const grid = document.getElementById('drink-grid');
+  grid.innerHTML = '';
+  const list = DRINKS[state.category] || [];
+  list.forEach(d => {
+    const div = document.createElement('div');
+    div.className = 'opt-btn ' + (state.categoryTheme||'');
+    div.innerHTML = `<span class="opt-check">✓</span><span class="opt-icon">${d.icon}</span><div class="opt-name">${d.name}</div><div class="opt-sub">${d.sub}</div>`;
+
+    // pre-select if already in tempDrinks
+    if(state.tempDrinks.find(x=>x.name===d.name)) div.classList.add('selected');
+
+    div.onclick = () => toggleDrink(div, d);
+    grid.appendChild(div);
+  });
+}
+
+function toggleDrink(btn, d) {
+  if(btn.classList.contains('selected')) {
+    btn.classList.remove('selected');
+    state.tempDrinks = state.tempDrinks.filter(x=>x.name!==d.name);
+  } else {
+    btn.classList.add('selected');
+    state.tempDrinks.push(d);
+  }
+}
+
+// ── STEP 4: QTY
+// Use index-based IDs to avoid apostrophes in onclick attribute strings
+function buildQtySection() {
+  const container = document.getElementById('qty-drinks-container');
+  container.innerHTML = '';
+
+  state.selectedDrinks.forEach((d, idx) => {
+    const existingSize = state.drinkSizes[d.name] || '';
+    const section = document.createElement('div');
+    section.style.marginBottom = '28px';
+
+    const sgId = 'sg-' + idx;
+    const cwId = 'cw-' + idx;
+    const ciId = 'ci-' + idx;
+
+    let sizeBtns = SIZES.map(s => {
+      const sel = existingSize === s ? 'selected' : '';
+      return `<button class="size-btn ${sel}" data-idx="${idx}" data-size="${s}" onclick="pickSize(this)">${s}</button>`;
+    }).join('');
+
+    const customSel = (existingSize && !SIZES.includes(existingSize)) ? 'selected' : '';
+    const customShow = (existingSize && !SIZES.includes(existingSize)) ? 'show' : '';
+    const customVal  = (existingSize && !SIZES.includes(existingSize)) ? existingSize : '';
+
+    section.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-size:1.4rem">${d.icon}</span>
+        <div>
+          <div style="font-size:0.9rem;font-weight:400;color:var(--cream)">${d.name}</div>
+          <div style="font-size:0.68rem;color:rgba(253,244,224,0.4)">${d.sub}</div>
+        </div>
+      </div>
+      <div class="size-grid" id="${sgId}">${sizeBtns}
+        <button class="size-btn ${customSel}" data-idx="${idx}" onclick="pickCustom(this)">Custom</button>
+      </div>
+      <div class="custom-size-wrap ${customShow}" id="${cwId}">
+        <input type="text" placeholder="e.g. 300 ml or 2 glasses" id="${ciId}" value="${customVal}" data-idx="${idx}" oninput="setCustomSize(this)">
+      </div>
+      <div style="height:1px;background:rgba(201,165,90,0.1);margin-top:20px;"></div>
+    `;
+    container.appendChild(section);
+  });
+}
+
+function pickSize(btn) {
+  const idx = parseInt(btn.dataset.idx);
+  const size = btn.dataset.size;
+  const sgId = 'sg-' + idx;
+  document.querySelectorAll(`#${sgId} .size-btn`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.drinkSizes[state.selectedDrinks[idx].name] = size;
+  const cw = document.getElementById('cw-' + idx);
+  if (cw) cw.classList.remove('show');
+}
+
+function pickCustom(btn) {
+  const idx = parseInt(btn.dataset.idx);
+  const sgId = 'sg-' + idx;
+  document.querySelectorAll(`#${sgId} .size-btn`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const cw = document.getElementById('cw-' + idx);
+  if (cw) cw.classList.add('show');
+  delete state.drinkSizes[state.selectedDrinks[idx].name];
+}
+
+function setCustomSize(input) {
+  const idx = parseInt(input.dataset.idx);
+  state.drinkSizes[state.selectedDrinks[idx].name] = input.value.trim();
+}
+
+function getSizeForDrink(name) {
+  return state.drinkSizes[name] || '';
+}
+
+// ── STEP 5: REVIEW
+function buildReview() {
+  document.getElementById('rv-name').textContent  = state.name;
+  document.getElementById('rv-phone').textContent = state.phone;
+  document.getElementById('rv-cat').textContent   = CAT_LABELS[state.category]||state.category;
+
+  const list = document.getElementById('rv-drinks');
+  list.innerHTML = '';
+  state.selectedDrinks.forEach(d => {
+    const size = state.drinkSizes[d.name] || '—';
+    const row = document.createElement('div');
+    row.className = 'review-drink-item';
+    row.innerHTML = `<div class="rdi-name">${d.icon} ${d.name}</div><div class="rdi-detail">${size}</div>`;
+    list.appendChild(row);
+  });
+}
+
+// ── WHATSAPP
+function sendWhatsApp() {
+  let lines = [];
+  lines.push('🎊 *Wedding Bar Order – 3rd May 2026*');
+  lines.push('');
+  lines.push('👤 *Guest Details*');
+  lines.push(`• Name: ${state.name}`);
+  lines.push(`• Phone: ${state.phone}`);
+  lines.push(`• Category: ${CAT_LABELS[state.category]||state.category}`);
+  lines.push('');
+  lines.push('🍹 *Drinks Ordered*');
+  state.selectedDrinks.forEach(d => {
+    const size = state.drinkSizes[d.name]||'—';
+    lines.push(`• ${d.icon} ${d.name} — ${size}`);
+  });
+  lines.push('');
+  lines.push('See you at the celebration! 💍✨');
+
+  const msg = encodeURIComponent(lines.join('\n'));
+  window.open(`https://wa.me/917057651661?text=${msg}`, '_blank');
+
+  // Show success
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step-success').classList.add('active');
+  for(let i=1;i<=5;i++) {
+    const node = document.getElementById('sn'+i);
+    node.classList.remove('active');
+    node.classList.add('done');
+  }
+}
+
+// ── RESET
+function resetAll() {
+  state = {currentStep:1,name:'',phone:'',category:'',categoryTheme:'',selectedDrinks:[],tempDrinks:[],drinkSizes:{}};
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-phone').value='';
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step1').classList.add('active');
+  for(let i=1;i<=5;i++){
+    const node=document.getElementById('sn'+i);
+    node.classList.remove('active','done');
+    if(i===1)node.classList.add('active');
+  }
+  clearErrors();
+}
+</script>
+</body>
+</html>
